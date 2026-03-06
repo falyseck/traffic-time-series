@@ -1,0 +1,15 @@
+import csv
+from pymongo import MongoClient
+
+# Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+db = client["traffic_db"]
+collection = db[""]
+
+# Read CSV and insert into MongoDB
+with open("users.csv", newline='', encoding='utf-8') as csvfile:
+    reader = csv.DictReader(csvfile)
+    data = list(reader)
+    collection.insert_many(data)
+
+print("CSV data imported successfully!")
